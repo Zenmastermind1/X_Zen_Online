@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XinvasionX - Cybersecurity & Digital Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a1a;
+            --secondary: #16162b;
+            --accent: #1e90ff;
+            --highlight: #ff2a6d;
+            --text: #ffffff;
+            --text-secondary: #b8b8d2;
+            --card-bg: rgba(30, 30, 50, 0.7);
+            --gradient-start: #2b2b5c;
+            --gradient-end: #4e4e9e;
+            --neon-glow: 0 0 10px rgba(30, 144, 255, 0.7),
+                          0 0 20px rgba(30, 144, 255, 0.5),
+                          0 0 30px rgba(30, 144, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+        
+        header.scrolled {
+            background: rgba(10, 10, 26, 0.98);
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+        
+        .logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .logo span {
+            color: var(--highlight);
+            text-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--highlight);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 35px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--highlight);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--highlight);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(43, 43, 92, 0.1) 0%, transparent 20%),
+                        radial-gradient(circle at 90% 80%, rgba(78, 78, 158, 0.1) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-35px) translateX(-15px);
+            }
+            75% {
+                transform: translateY(-15px) translateX(15px);
+            }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--text) 30%, var(--highlight) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin: 0 auto 40px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(43, 43, 92, 0.4);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+            z-index: 1;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(43, 43, 92, 0.6);
+        }
+        
+        .btn-neon {
+            box-shadow: var(--neon-glow);
+            animation: pulse 2s infinite;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--highlight);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 35px 30px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+            transition: height 0.5s ease;
+        }
+        
+        .service-card:hover:before {
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(43, 43, 92, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 42px;
+            color: var(--highlight);
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--accent);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .service-features {
+            margin-top: 20px;
+        }
+        
+        .service-features li {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            list-style-type: none;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .service-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--highlight);
+            font-weight: bold;
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            background: rgba(22, 22, 43, 0.6);
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .category-tab {
+            padding: 12px 25px;
+            background: rgba(30, 30, 50, 0.5);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-tab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .category-tab:hover:before {
+            left: 100%;
+        }
+        
+        .category-tab.active, .category-tab:hover {
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-color: transparent;
+        }
+        
+        .category-content {
+            display: none;
+        }
+        
+        .category-content.active {
+            display: block;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .testimonial {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: var(--highlight);
+            margin-top: 5px;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            padding: 80px 0;
+            background: rgba(22, 22, 43, 0.6);
+            border-radius: 20px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-methods:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(43, 43, 92, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            z-index: -1;
+        }
+        
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .payment-icon {
+            font-size: 42px;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-icon:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 50%;
+        }
+        
+        .payment-icon i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .payment-icon:hover:before {
+            opacity: 1;
+        }
+        
+        .payment-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 10px 20px rgba(43, 43, 92, 0.3);
+        }
+        
+        .payment-text {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .contact:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 42, 109, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-option {
+            background: var(--card-bg);
+            padding: 35px 30px;
+            border-radius: 15px;
+            width: 300px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .contact-option:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            transition: height 0.4s ease;
+        }
+        
+        .contact-option:hover:after {
+            height: 5px;
+        }
+        
+        .contact-option:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 36px;
+            color: var(--highlight);
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+        
+        .contact-option:hover .contact-icon {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+        
+        .contact-option h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: var(--text);
+        }
+        
+        .contact-option p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-option a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+        
+        .contact-option a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            transition: width 0.3s ease;
+        }
+        
+        .contact-option a:hover:after {
+            width: 100%;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 100px 0;
+            background: rgba(22, 22, 43, 0.6);
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: var(--highlight);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-secondary);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 20px;
+        }
+        
+        .faq-item.active .faq-toggle i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s ease;
+        }
+        
+        /* Social Media */
+        ..social-media {
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+}
+
+.social-media:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(43, 43, 92, 0.1) 0%, transparent 70%);
+    z-index: -1;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.social-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 26px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-icon:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.social-icon i {
+    position: relative;
+    z-index: 1;
+}
+
+.social-icon:hover:before {
+    opacity: 1;
+}
+
+.social-icon:hover {
+    transform: translateY(-8px) scale(1.1);
+    color: white;
+    box-shadow: 0 10px 20px rgba(43, 43, 92, 0.3);
+}
+
+/* Telegram */
+.social-icon:hover i.fa-telegram {
+    color: #0088cc;
+    animation: pulse-telegram 1.2s infinite;
+}
+@keyframes pulse-telegram {
+    0% { box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(0, 136, 204, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 136, 204, 0); }
+}
+
+/* WhatsApp */
+.social-icon:hover i.fa-whatsapp {
+    color: #25d366;
+    animation: pulse-whatsapp 1.2s infinite;
+}
+@keyframes pulse-whatsapp {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* YouTube */
+.social-icon:hover i.fa-youtube {
+    color: #ff0000;
+    animation: pulse-youtube 1.2s infinite;
+}
+@keyframes pulse-youtube {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+/* Facebook */
+.social-icon:hover i.fa-facebook-f {
+    color: #1877f2;
+    animation: pulse-facebook 1.2s infinite;
+}
+@keyframes pulse-facebook {
+    0% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(24, 119, 242, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0); }
+}
+
+/* Instagram */
+.social-icon:hover i.fa-instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse-instagram 1.2s infinite;
+}
+@keyframes pulse-instagram {
+    0% { box-shadow: 0 0 0 0 rgba(225, 48, 108, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(225, 48, 108, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(225, 48, 108, 0); }
+}
+
+/* TikTok */
+.social-icon:hover i.fa-tiktok {
+    color: #000000;
+    animation: pulse-tiktok 1.2s infinite;
+}
+@keyframes pulse-tiktok {
+    0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(0, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
+/* GitHub */
+.social-icon:hover i.fa-github {
+    color: #333;
+    animation: pulse-github 1.2s infinite;
+}
+@keyframes pulse-github {
+    0% { box-shadow: 0 0 0 0 rgba(51, 51, 51, 0.6); }
+    70% { box-shadow: 0 0 20px 10px rgba(51, 51, 51, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(51, 51, 51, 0); }
+}
+
+.social-text {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+        
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 20, 0.95);
+            padding: 60px 0 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--text) 30%, var(--highlight) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .footer-links a:hover {
+            color: var(--highlight);
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 10px rgba(30, 144, 255, 0.7),
+                          0 0 20px rgba(30, 144, 255, 0.5),
+                          0 0 30px rgba(30, 144, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(30, 144, 255, 0.9),
+                          0 0 30px rgba(30, 144, 255, 0.7),
+                          0 0 45px rgba(30, 144, 255, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(30, 144, 255, 0.7),
+                          0 0 20px rgba(30, 144, 255, 0.5),
+                          0 0 30px rgba(30, 144, 255, 0.3);
+            }
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 26, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+                backdrop-filter: blur(10px);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-option {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+            }
+            
+            .service-card {
+                padding: 25px 20px;
+            }
+            
+            .payment-icon, .social-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 24px;
+            }
+            
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">OG<span>ZEN</span>X</a>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#payment">Payment</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="floating-particles" id="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Cybersecurity & Digital Solutions</h1>
+                <p>Your trusted partner for hacking services, bot development, game hacks, and premium digital solutions. Excellence delivered at affordable prices.</p>
+                <a href="#contact" class="btn btn-neon">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Comprehensive digital solutions tailored to meet your specific needs</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">All Services</div>
+                <div class="category-tab" data-category="hosting">Hosting & Servers</div>
+                <div class="category-tab" data-category="hacking">Hacking & Security</div>
+                <div class="category-tab" data-category="whatsapp">WhatsApp Services</div>
+                <div class="category-tab" data-category="gaming">Gaming Services</div>
+                <div class="category-tab" data-category="social">Social Media Services</div>
+                <div class="category-tab" data-category="development">Development</div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid">
+                <!-- Hosting Services -->
+                <div class="service-card animate" data-category="hosting">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Heroku Services</h3>
+                    <p>CC Adding, Heroku Account and Team Billing services with guaranteed reliability.</p>
+                    <ul class="service-features">
+                        <li>CC Adding for Heroku</li>
+                        <li>Team Billing Solutions</li>
+                        <li>Account Management</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hosting">
+                    <div class="service-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <h3>VPS & Hosting</h3>
+                    <p>High-performance VPS, Admin Panels and specialized hosting for MD/bug bots.</p>
+                    <ul class="service-features">
+                        <li>High-performance VPS</li>
+                        <li>Admin Panels</li>
+                        <li>Bot Hosting Solutions</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hosting">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Bot & Website Hosting</h3>
+                    <p>Reliable hosting solutions for bots, websites, and applications of all types.</p>
+                    <ul class="service-features">
+                        <li>Bot Hosting</li>
+                        <li>Website Hosting</li>
+                        <li>Application Deployment</li>
+                    </ul>
+                </div>
+
+                <!-- WhatsApp Services -->
+                <div class="service-card animate" data-category="whatsapp">
+                    <div class="service-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp Ban Services</h3>
+                    <p>Permanent ban services and methods for WhatsApp accounts.</p>
+                    <ul class="service-features">
+                        <li>Temporary And Permanent Ban Service's</li>
+                        <li>Advanced Methods</li>
+                        <li>Guaranteed Results</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="whatsapp">
+                    <div class="service-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3>WhatsApp Unban Services</h3>
+                    <p>Professional WhatsApp unban services to restore your account access.</p>
+                    <ul class="service-features">
+                        <li>Account Recovery</li>
+                        <li>Quick Resolution</li>
+                        <li>High Success Rate</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="whatsapp">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Immune WhatsApp</h3>
+                    <p>Get protected WhatsApp versions that are resistant to bans.</p>
+                    <ul class="service-features">
+                        <li>Ban Protection</li>
+                        <li>Enhanced Security</li>
+                        <li>Custom Modifications</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="whatsapp">
+                    <div class="service-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>WhatsApp Crash Services</h3>
+                    <p>Professional WhatsApp crashing services for various purposes.</p>
+                    <ul class="service-features">
+                        <li>Targeted Crashing</li>
+                        <li>Multiple Methods</li>
+                        <li>Quick Execution</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="whatsapp">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>WhatsApp Bot Bases</h3>
+                    <p>Custom WhatsApp bot bases with various pairing and bugging methods.</p>
+                    <ul class="service-features">
+                        <li>Multiple Pairing Methods</li>
+                        <li>Bug Implementation</li>
+                        <li>Custom Development</li>
+                    </ul>
+                </div>
+
+                <!-- Hacking & Security -->
+                <div class="service-card animate" data-category="hacking">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Phone Hacking Tools</h3>
+                    <p>Advanced SMS and phone hacking applications for security testing.</p>
+                    <ul class="service-features">
+                        <li>SMS Hacking Apps</li>
+                        <li>Phone Monitoring</li>
+                        <li>Security Testing Tools</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hacking">
+                    <div class="service-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Social Media Hacking</h3>
+                    <p>Professional social media account hacking services with high success rates.</p>
+                    <ul class="service-features">
+                        <li>Account Recovery</li>
+                        <li>Password Cracking</li>
+                        <li>Security Testing</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hacking">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Spyware & Monitoring</h3>
+                    <p>Stealth monitoring solutions for various devices and platforms.</p>
+                    <ul class="service-features">
+                        <li>Device Monitoring</li>
+                        <li>Stealth Operation</li>
+                        <li>Remote Access</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hacking">
+                    <div class="service-icon">
+                        <i class="fas fa-virus"></i>
+                    </div>
+                    <h3>Malware & Viruses</h3>
+                    <p>Custom viruses, malwares, ransomwares, and remote access tools (RATs).</p>
+                    <ul class="service-features">
+                        <li>Custom Malware</li>
+                        <li>Ransomware Solutions</li>
+                        <li>Remote Access Tools</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hacking">
+                    <div class="service-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Cybersecurity Courses</h3>
+                    <p>Learn hacking, cybersecurity, and programming from experts.</p>
+                    <ul class="service-features">
+                        <li>Hacking Techniques</li>
+                        <li>Security Fundamentals</li>
+                        <li>Programming Skills</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="hacking">
+                    <div class="service-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3>Termux Mastery Course</h3>
+                    <p>Complete Termux course for advanced mobile hacking and development.</p>
+                    <ul class="service-features">
+                        <li>Mobile Hacking</li>
+                        <li>Termux Optimization</li>
+                        <li>Development Skills</li>
+                    </ul>
+                </div>
+
+                <!-- Gaming Services -->
+                <div class="service-card animate" data-category="gaming">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Game Top-Up Services</h3>
+                    <p>Top up for Free Fire, PUBG, Call of Duty, and other popular games.</p>
+                    <ul class="service-features">
+                        <li>Multiple Games Supported</li>
+                        <li>Affordable Rates</li>
+                        <li>Quick Processing</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="gaming">
+                    <div class="service-icon">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <h3>Game Hacks & Mods</h3>
+                    <p>Premium hacks for Free Fire, PUBG, Call of Duty and other games.</p>
+                    <ul class="service-features">
+                        <li>Undetected Hacks</li>
+                        <li>Regular Updates</li>
+                        <li>Custom Modifications</li>
+                    </ul>
+                </div>
+
+                <!-- Development Services -->
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Bot Development</h3>
+                    <p>Custom MD and bug bot development tailored to your needs.</p>
+                    <ul class="service-features">
+                        <li>Custom Bot Development</li>
+                        <li>MD & Bug Bots</li>
+                        <li>Feature Implementation</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>App Development</h3>
+                    <p>Custom application development for various platforms and purposes.</p>
+                    <ul class="service-features">
+                        <li>Cross-Platform Development</li>
+                        <li>Custom Features</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Website Development</h3>
+                    <p>Professional website development services for businesses and individuals.</p>
+                    <ul class="service-features">
+                        <li>Responsive Design</li>
+                        <li>Modern Technologies</li>
+                        <li>SEO Optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Bot Deployment</h3>
+                    <p>Professional deployment of MD and bug bots with full support.</p>
+                    <ul class="service-features">
+                        <li>Server Setup</li>
+                        <li>Configuration</li>
+                        <li>Ongoing Support</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Error Fixing</h3>
+                    <p>Expert fixing of bot errors for MD and bug bots.</p>
+                    <ul class="service-features">
+                        <li>Bug Identification</li>
+                        <li>Code Optimization</li>
+                        <li>Performance Enhancement</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <p>Professional graphic design services for all your visual needs.</p>
+                    <ul class="service-features">
+                        <li>Logo Design</li>
+                        <li>UI/UX Design</li>
+                        <li>Marketing Materials</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="social">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Social Media Boosting</h3>
+                    <p>Boost your social media presence with followers, likes, comments, and more.</p>
+                    <ul class="service-features">
+                        <li>Followers/Subscribers</li>
+                        <li>Likes & Reactions</li>
+                        <li>Comments & Engagement</li>
+                        <li>All major platforms</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile"></i>
+                    </div>
+                    <h3>App Modding</h3>
+                    <p>Professional app modding services for enhanced functionality.</p>
+                    <ul class="service-features">
+                        <li>Feature Unlocking</li>
+                        <li>Ad Removal</li>
+                        <li>Performance Boost</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card animate" data-category="development">
+                    <div class="service-icon">
+                        <i class="fas fa-sim-card"></i>
+                    </div>
+                    <h3>Verification Numbers</h3>
+                    <p>Temporary numbers for verifying WhatsApp, Telegram, and other platforms.</p>
+                    <ul class="service-features">
+                        <li>Multiple Platforms</li>
+                        <li>Instant Activation</li>
+                        <li>Reliable Service</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="color: var(--text-secondary); font-style: italic; font-size: 1.1rem;">Can't find what you're looking for? Contact us for custom requests!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Testimonials</h2>
+                <p>See what our satisfied clients have to say about our services</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <p class="testimonial-text">"XinvasionX provided exceptional WhatsApp unban services. My account was restored within day's, and their communication was excellent throughout the process. Highly recommended!"</p>
+                    <div class="testimonial-author">James Anderson</div>
+                    <div class="testimonial-role">Social Media Manager</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="payment-methods" id="payment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Payment Methods</h2>
+                <p>We accept various secure payment options for your convenience</p>
+            </div>
+            <div class="payment-icons">
+                <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="payment-icon">
+                    <i class="fab fa-paypal"></i>
+                </div>
+                <div class="payment-icon">
+                    <i class="fab fa-bitcoin"></i>
+                </div>
+                <div class="payment-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+            </div>
+            <p class="payment-text">
+                OPay, PalmPay, PayPal, Binance, Crypto and other payment methods accepted
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How long does it take to restore a banned WhatsApp account?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    The time required to restore a banned WhatsApp account varies depending on the specific circumstances. Typically, it takes between 24-72 hours for most cases. Our team works diligently to resolve issues as quickly as possible.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Are your game hacks detectable?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    We pride ourselves on providing undetectable game hacks that are regularly updated to avoid detection. However, we always recommend using them responsibly and at your own risk.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you offer refunds?
+                <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    Refund policies vary by service. Generally, we offer refunds if we're unable to deliver the promised service. Please contact us before purchasing to discuss specific refund policies for the service you're interested in.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How can I trust your services?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    We've built our reputation on delivering quality services to thousands of satisfied clients. Our testimonials and long-standing presence in the community speak to our reliability and trustworthiness.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Reach out for pricing and inquiries about our services</p>
+            </div>
+            <div class="contact-options">
+                <div class="contact-option animate" onclick="window.open('https://wa.me/2349118300204', '_blank')">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>Chat with us directly on WhatsApp for quick responses</p>
+                    <a href="https://wa.me/2349118300204">Johnleo Smith</a>
+                    <p style="margin-top: 15px;"><small>Click to chat directly on WhatsApp</small></p>
+                </div>
+                
+                <div class="contact-option animate" onclick="window.open('https://t.me/johnleosm1th', '_blank')">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3>Telegram</h3>
+                    <p>Message us on Telegram for detailed discussions</p>
+                    <a href="https://t.me/johnleosm1th">Johnleo Smith</a>
+                    <p style="margin-top: 15px;"><small>Click to message directly on Telegram</small></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="social-media" id="social">
+  <div class="container">
+    <div class="section-title">
+      <h2>Connect With Us</h2>
+      <p>Follow our social media channels for updates and offers</p>
+    </div>
+
+    <div class="social-icons">
+      <!-- Telegram Channel -->
+      <a href="https://t.me/johnleosmithch" class="social-icon" target="_blank">
+        <i class="fab fa-telegram"></i>
+      </a>
+
+      <!-- Telegram Group -->
+      <a href="https://t.me/johnleosmithsupport" class="social-icon" target="_blank">
+        <i class="fab fa-telegram"></i>
+      </a>
+
+      <!-- WhatsApp Group -->
+      <a href="https://chat.whatsapp.com/K6OpMQ3ru999ucX23xlg5D?mode=wwt" class="social-icon" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+
+      <!-- WhatsApp Channel -->
+      <a href="https://whatsapp.com/channel/0029Vb70EMw0bIdgEeyB3X3m" class="social-icon" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@johnleosmithx" class="social-icon" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/johnleosmithx?igsh=MWZmOW9nbWJ5eDd3eQ==" class="social-icon" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/profile.php?id=61572944080822" class="social-icon" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/johnleosmith" class="social-icon" target="_blank">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+
+    <p class="social-text">
+      Connect with XinvasionX across all platforms and stay updated with the latest offers, tools, and services.
+    </p>
+  </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">XinvasionX</div>
+                <div class="footer-links">
+                    <a href="#services">Services</a>
+                    <a href="#payment">Payment</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#social">Social Media</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <p class="copyright">© 2025 XinvasionX. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const body = document.body;
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            body.classList.toggle('no-scroll');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                body.classList.remove('no-scroll');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        const animateElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Header background change on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Back to top functionality
+        document.querySelector('.back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Category filtering
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const serviceCards = document.querySelectorAll('.service-card');
+        
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                const category = tab.getAttribute('data-category');
+                
+                // Show/hide services based on category
+                serviceCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.classList.add('animated');
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Contact options functionality
+        document.querySelectorAll('.contact-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                // Don't redirect if the user clicked on a link specifically
+                if (e.target.tagName !== 'A') {
+                    const link = this.querySelector('a');
+                    if (link) {
+                        window.open(link.href, '_blank');
+                    }
+                }
+            });
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 3px and 8px
+                const size = Math.random() * 5 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles
+        createParticles();
+    </script>
+</body>
+</html>
